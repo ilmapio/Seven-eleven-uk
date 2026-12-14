@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SEVEN ELEVEN — Sport Analysis &amp; Consulting</title>
-<meta name="description" content="Analisi calcistica, community sportiva e simulazioni gratuite di pronostici Premier League.">
+<meta name="description" content="Football analysis, sports community and Premier League predictions.">
 <meta property="og:title" content="SEVEN ELEVEN — Sport Analysis &amp; Consulting">
-<meta property="og:description" content="Analisi calcistica, community e simulazioni gratuite.">
+<meta property="og:description" content="Football analysis and sports community.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#090909">
 <style>
@@ -49,7 +49,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <a href="#donations">Donations</a>
 <a href="#youthAssessment">Youth assessment</a>
 <a href="#games">Predictions</a>
-<a href="#ranking">Ranking GOLDEN 11</a>
+<a href="#ranking">My GOLDEN 11 entries</a>
 <a href="#subscriptions">Subscriptions</a>
 <a href="#wallet" data-protected-link hidden>Credits</a>
 <a href="#community" data-protected-link hidden>Community</a>
@@ -60,29 +60,29 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <section class="hero" id="home">
 <h2>YOUR PASSION. YOUR SKILL. YOUR CHALLENGE.</h2>
-<p>Analisi, informazione e comunicazione nel mondo dello sport.</p><p class="notice">Prova gratuitamente le simulazioni e la community. Nessun pagamento richiesto.</p>
-<button onclick="go('account')">ACCEDI O REGISTRATI GRATIS</button>
-<button onclick="go('games')">SCOPRI LE SFIDE</button><button type="button" id="shareSite">CONDIVIDI IL SITO</button><p id="shareStatus" role="status"></p>
+<p>Analysis, information and communication in the world of sport.</p><p class="notice">Explore our sports community. No payment required.</p>
+<button onclick="go('account')">SIGN IN OR REGISTER FOR FREE</button>
+<button onclick="go('games')">EXPLORE THE CHALLENGES</button><button type="button" id="shareSite">SHARE THE WEBSITE</button><p id="shareStatus" role="status"></p>
 </section>
 
-<section id="donations" style="padding:18px 20px"><div class="card" style="padding:16px"><h3 style="margin:0">❤️ DONAZIONI</h3><p>La nostra passione è il calcio. La nostra missione è aiutare gli altri.</p><p class="notice">Totale donazioni confermate</p><p class="price" id="donationTotal" aria-live="polite" style="margin:8px 0">—</p><p class="notice" id="donationStatus" role="status">Caricamento…</p><p>Donazione minima: 0,50 £</p></div></section>
-<section id="youthAssessment"><div class="card"><h2>VUOI UNA VALUTAZIONE SU TUO FIGLIO?</h2><p>Un servizio di analisi calcistica dedicato ai giovani calciatori e alle loro famiglie.</p><p>La valutazione prevede una scheda tecnica e un video di massimo 15 minuti.</p><form id="assessmentInterest"><label for="assessmentAge">Età del calciatore</label><input id="assessmentAge" type="number" min="5" max="21" required><label for="assessmentRole">Ruolo</label><input id="assessmentRole" maxlength="80" required><label><input type="checkbox" id="assessmentConsent" required style="width:auto"> Sono maggiorenne e, se il calciatore è minorenne, sono il suo genitore o tutore autorizzato.</label><p class="notice">Non inviare nomi, documenti o video di minori via email. Le modalità di invio riservato del video saranno comunicate prima della valutazione.</p><button type="submit">RICHIEDI INFORMAZIONI</button><p id="assessmentStatus" role="status"></p></form><hr><form id="assessmentUpload"><h3>INVIO VIDEO RISERVATO</h3><p>Accedi al tuo account per caricare un video (massimo 15 minuti e 50 MB).</p><label for="assessmentVideo">Filmato</label><input id="assessmentVideo" type="file" accept="video/mp4,video/webm,video/quicktime" required><label><input id="videoConsent" type="checkbox" required style="width:auto"> Confermo di essere maggiorenne e di avere le autorizzazioni necessarie per condividere il filmato.</label><button type="submit">CARICA VIDEO</button><p id="uploadStatus" role="status"></p></form></div></section>
+<section id="donations" style="padding:18px 20px"><div class="card" style="padding:16px"><h3 style="margin:0">❤️ DONATIONS</h3><p>Football is our passion. Helping others is our mission.</p><p class="notice">Total confirmed donations</p><p class="price" id="donationTotal" aria-live="polite" style="margin:8px 0">—</p><p class="notice" id="donationStatus" role="status">Loading…</p><p>Minimum donation: £0.50</p></div></section>
+<section id="youthAssessment"><div class="card"><h2>WOULD YOU LIKE AN ASSESSMENT OF YOUR CHILD?</h2><p>A football assessment service for young players and their families.</p><p>The assessment includes a technical report and a video of up to 15 minutes.</p><form id="assessmentInterest"><label for="assessmentAge">Player age</label><input id="assessmentAge" type="number" min="5" max="21" required><label for="assessmentRole">Position</label><input id="assessmentRole" maxlength="80" required><label><input type="checkbox" id="assessmentConsent" required style="width:auto"> I am an adult and, if the player is a minor, I am their parent or authorised guardian.</label><p class="notice">Do not email names, documents or videos of minors. Secure video submission instructions will be provided before assessment.</p><button type="submit">REQUEST INFORMATION</button><p id="assessmentStatus" role="status"></p></form><hr><form id="assessmentUpload"><h3>SECURE VIDEO SUBMISSION</h3><p>Sign in to upload a video (maximum 15 minutes and 50 MB).</p><label for="assessmentVideo">Video</label><input id="assessmentVideo" type="file" accept="video/mp4,video/webm,video/quicktime" required><label><input id="videoConsent" type="checkbox" required style="width:auto"> I confirm that I am an adult and have permission to share the video.</label><button type="submit">UPLOAD VIDEO</button><p id="uploadStatus" role="status"></p></form></div></section>
 <section id="games">
-<h2>LE SFIDE SEVEN ELEVEN</h2>
+<h2>SEVEN ELEVEN CHALLENGES</h2>
 <div class="grid">
 
 <div class="card">
 <h3>🏆 GOLDEN ELEVEN</h3>
-<p>10 pronostici Premier League — Jolly facoltativo</p>
+<p>10 Premier League predictions — optional Jolly</p>
 <p>Free predictions: 1 virtual point without Jolly / 2 with Jolly</p>
 
-<button onclick="openGolden()">PARTECIPA</button>
+<button onclick="openGolden()">JOIN</button>
 </div>
 
 <div class="card">
 <h3>🥈 MAGIC SEVEN</h3>
-<p>6 pronostici + Jolly obbligatorio</p>
-<p>Accesso gratuito, nessun addebito.</p>
+<p>6 predictions + compulsory Jolly</p>
+<p>Free access, no charges.</p>
 
 <button disabled>Coming soon</button>
 </div>
@@ -90,23 +90,23 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <div class="card">
 <h3>🥉 SUPER 3</h3>
 <p>Three exact scores — coming soon</p>
-<p>Accesso gratuito, nessun addebito.</p>
+<p>Free access, no charges.</p>
 
 <button disabled>Coming soon</button>
 </div>
 
 <div class="card">
 <h3>HEAD TO HEAD</h3>
-<p>Sfida individuale 1 contro 1</p>
-<p>Servizio in preparazione, nessun addebito.</p>
-<button type="button" disabled>IN PREPARAZIONE</button>
+<p>Individual 1 versus 1 challenge</p>
+<p>Coming soon, no charges.</p>
+<button type="button" disabled>COMING SOON</button>
 </div>
 
 <div class="card">
 <h3>TEAM CHALLENGE</h3>
-<p>Sfida a squadre 2 contro 2</p>
-<p>Servizio in preparazione, nessun addebito.</p>
-<button type="button" disabled>IN PREPARAZIONE</button>
+<p>Team 2 versus 2 challenge</p>
+<p>Coming soon, no charges.</p>
+<button type="button" disabled>COMING SOON</button>
 </div>
 
 </div>
@@ -120,60 +120,60 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 virtual point)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Virtual point cost: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill" hidden disabled>Unavailable</button><button type="submit" disabled>SAVE ENTRY</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
-<h2>CLASSIFICHE GOLDEN 11</h2><p>Official weekly and season rankings are separate from this free simulation.</p>
+<h2>GOLDEN 11 — MY ENTRIES</h2><p>Personal entry history</p>
 <div class="card">
-<h3>Punteggi personali GOLDEN ELEVEN</h3><p id="goldenScoresStatus" role="status">Accedi per visualizzare i punteggi.</p><div id="goldenScores"></div><button type="button" id="refreshGoldenScores">AGGIORNA PUNTEGGI</button></div><div class="card"><h3>Le mie schedine GOLDEN ELEVEN</h3><p>Storico personale registrato su Supabase. I punti utilizzati non sono punteggi di classifica.</p><p id="remoteHistoryStatus" role="status">Accedi per visualizzare le schedine.</p><div id="remoteHistory"></div><details><summary>Local history (this device only)</summary><div id="demoHistory"></div></details>
+<h3>Personal GOLDEN ELEVEN scores</h3><p id="goldenScoresStatus" role="status">Sign in to view your scores.</p><div id="goldenScores"></div><button type="button" id="refreshGoldenScores">REFRESH SCORES</button></div><div class="card"><h3>My GOLDEN ELEVEN entries</h3><p>Personal entry history. Points used are not ranking scores.</p><p id="remoteHistoryStatus" role="status">Sign in to view your entries.</p><div id="remoteHistory"></div><details><summary>Local history (this device only)</summary><div id="demoHistory"></div></details>
 </div>
 </section>
 
 <section id="subscriptions">
-<h2>ABBONAMENTI</h2><p class="notice">Iscrizione gratuita disponibile. I pagamenti degli abbonamenti avvengono tramite bunq; attivazione manuale dopo verifica del pagamento. Nessun rinnovo automatico.</p>
+<h2>SUBSCRIPTIONS</h2><p class="notice">Free registration available. Subscription payments are processed through bunq and activated manually after verification. No automatic renewal.</p>
 <div class="grid">
 
 <div class="card">
-<h3>ISCRIZIONE GRATUITA</h3>
+<h3>FREE REGISTERON</h3>
 <p class="price">£0</p>
-<p>Iscrizione gratuita</p>
+<p>Free registration</p>
 </div>
-<div class="card"><h3>SETTIMANALE</h3><p class="price">£10</p><p>10 crediti</p><button type="button" disabled>Payments not yet available</button></div>
-<div class="card"><h3>MENSILE</h3><p class="price">£29.99</p><button type="button" disabled>Payments not yet available</button>
+<div class="card"><h3>WEEKLY</h3><p class="price">£10</p><p>10 credits</p><button type="button" disabled>Payments not yet available</button></div>
+<div class="card"><h3>MONTHLY</h3><p class="price">£29.99</p><button type="button" disabled>Payments not yet available</button>
 </div>
 
 <div class="card">
-<h3>TRIMESTRALE</h3>
+<h3>QUARTERLY</h3>
 <p class="price">£59.99</p>
 <button type="button" disabled>Payments not yet available</button>
 </div>
 
 <div class="card">
-<h3>SEMESTRALE</h3>
+<h3>SIX-MONTH</h3>
 <p class="price">£79.99</p>
 <button type="button" disabled>Payments not yet available</button>
 </div>
 
 <div class="card">
-<h3>ANNUALE</h3>
+<h3>ANNUAL</h3>
 <p class="price">£249</p>
-<p>Credits inclusi, senza vacanza</p>
+<p>Credits included, no holiday</p>
 <button type="button" disabled>Payments not yet available</button>
 </div>
 
 <div class="card">
 <h3>PREMIUM</h3>
 <p class="price">£499</p>
-<p>3 giorni di vacanza per 2 persone</p>
-<p>1 ora mensile di chat privata</p>
+<p>3-day holiday for two</p>
+<p>1 hour of private chat per month</p>
 <button type="button" disabled>Payments not yet available</button>
 </div>
 
 <div class="card">
 <h3>PLATINUM</h3>
 <p class="price">£999</p>
-<p>Tutti i vantaggi Premium</p>
-<p>Una settimana a Cipro per 2 persone</p>
+<p>All Premium benefits</p>
+<p>One week in Cyprus for two</p>
 <p>Nissi Bliss Luxury Villa</p>
-<p>Tessera VIP annuale</p>
-<p>Voli esclusi. Secondo disponibilità.</p>
+<p>Annual VIP membership</p>
+<p>Flights excluded. Subject to availability.</p>
 <button type="button" disabled>Payments not yet available</button>
 </div>
 
@@ -181,86 +181,86 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </section>
 
 <section id="wallet" data-protected hidden>
-<h2>PORTAFOGLIO CREDITI</h2>
+<h2>CREDIT WALLET</h2>
 <div class="grid">
 <div class="card">
-<h3>Credits acquistati</h3>
+<h3>Purchased credits</h3>
 <p class="price" id="purchased_credits">—</p>
 </div>
 <div class="card">
-<h3>Credits bonus</h3>
+<h3>Bonus credits</h3>
 <p class="price" id="bonus_credits">—</p>
 </div>
 <div class="card">
-<h3>Credits vinti</h3>
+<h3>Won credits</h3>
 <p class="price" id="won_credits">—</p>
 </div>
 </div>
 <p class="notice">Acquisto crediti per servizi di consulenza: 1 £ = 1 credito. Accredito manuale dopo verifica del pagamento. Le simulazioni restano gratuite e senza valore economico.</p>
-<button type="button" disabled>Payments not yet available</button><button type="button" disabled>RICHIEDI CONVERSIONE</button>
+<button type="button" disabled>Payments not yet available</button><button type="button" disabled>REQUEST CONVERSION</button>
 </section>
 
 <section id="community" data-protected hidden>
 <h2>COMMUNITY</h2>
 <div class="card">
-<p>Discussioni, analisi e confronto sportivo.</p>
-<textarea id="communityBody" aria-label="Messaggio per la community" maxlength="2000" placeholder="Scrivi un messaggio"></textarea>
-<button id="communityPublish">PUBBLICA</button><p id="communityStatus" role="status"></p><div id="communityFeed"></div>
+<p>Sports discussions and analysis.</p>
+<textarea id="communityBody" aria-label="Community message" maxlength="2000" placeholder="Write a message"></textarea>
+<button id="communityPublish">POST</button><p id="communityStatus" role="status"></p><div id="communityFeed"></div>
 </div>
 </section>
 
 <section id="chat" data-protected hidden>
-<h2>CHAT PRIVATA</h2>
+<h2>PRIVATE CHAT</h2>
 <div class="card">
 <h3>Riccardo Mazzola</h3>
-<p>Consulenza e analisi calcistica</p>
-<p>Tariffa prevista: 1 credito al minuto, non attiva.</p>
-<p id="chatAvailability" role="status">Chat a pagamento non ancora attiva.</p><button type="button" disabled>AVVIA CHAT</button>
+<p>Football consulting and analysis</p>
+<p>Planned rate: 1 credit per minute, not active.</p>
+<p id="chatAvailability" role="status">Paid chat is not yet available.</p><button type="button" disabled>START CHAT</button>
 </div>
 </section>
 
 <section>
-<h2>CHI SIAMO</h2>
+<h2>ABOUT US</h2>
 <div class="card">
 <h3>RICCARDO MAZZOLA</h3>
-<p>Oltre 40 anni nel mondo del calcio.</p>
-<p>Direttore sportivo diplomato a Coverciano con 110 e lode.</p>
-<p>Scouting, consulenza, analisi tecnica e cultura calcistica.</p>
+<p>Over 40 years in football.</p>
+<p>Sporting director qualified at Coverciano with honours (110/110).</p>
+<p>Scouting, consulting, technical analysis and football culture.</p>
 </div>
 </section>
 
 <section id="account">
-<h2>AREA PERSONALE</h2><p id="authMessage" role="status" aria-live="polite"></p><div id="sessionPanel" hidden><div class="card"><h3>IL MIO ACCOUNT</h3><p id="sessionEmail"></p><form id="profileForm"><label for="profileName">Nome e cognome</label><input id="profileName" required maxlength="120" autocomplete="name"><button type="submit">SALVA PROFILO</button></form><form id="passwordChangeForm"><label for="newPassword">Nuova password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><button type="submit">AGGIORNA PASSWORD</button></form><button onclick="go('wallet')">PORTAFOGLIO</button><button onclick="go('ranking')">LE MIE SCHEDINE</button><button onclick="go('subscriptions')">ABBONAMENTI</button><p class="notice">Gli abbonamenti a pagamento non sono ancora attivi. Nessun addebito verrà effettuato.</p><button id="adminButton" type="button" hidden onclick="go('admin')">AMMINISTRATORE</button><button id="logoutButton">ESCI</button></div></div>
+<h2>MY ACCOUNT</h2><p id="authMessage" role="status" aria-live="polite"></p><div id="sessionPanel" hidden><div class="card"><h3>MY ACCOUNT</h3><p id="sessionEmail"></p><form id="profileForm"><label for="profileName">Full name</label><input id="profileName" required maxlength="120" autocomplete="name"><button type="submit">SAVE PROFILE</button></form><form id="passwordChangeForm"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><button type="submit">UPDATE PASSWORD</button></form><button onclick="go('wallet')">WALLET</button><button onclick="go('ranking')">MY ENTRIES</button><button onclick="go('subscriptions')">SUBSCRIPTIONS</button><p class="notice">Paid subscriptions are not yet active. No charges will be made.</p><button id="adminButton" type="button" hidden onclick="go('admin')">ADMINISTRATOR</button><button id="logoutButton">SIGN OUT</button></div></div>
 <div class="grid" id="authForms">
 
 <div class="card">
-<h3>ACCEDI</h3>
-<form id="loginForm"><input id="loginEmail" type="email" placeholder="Email" required autocomplete="email"><input id="loginPassword" type="password" placeholder="Password" required autocomplete="current-password"><button type="submit">ACCEDI</button></form><button type="button" id="resetPasswordButton">PASSWORD DIMENTICATA?</button>
+<h3>SIGN IN</h3>
+<form id="loginForm"><input id="loginEmail" type="email" placeholder="Email" required autocomplete="email"><input id="loginPassword" type="password" placeholder="Password" required autocomplete="current-password"><button type="submit">SIGN IN</button></form><button type="button" id="resetPasswordButton">FORGOT PASSWORD?</button>
 </div>
 
 <div class="card">
-<h3>REGISTRATI</h3>
-<form id="signupForm"><input id="signupName" type="text" placeholder="Nome e cognome" required autocomplete="name"><input id="signupEmail" type="email" placeholder="Email" required autocomplete="email"><input id="signupPassword" type="password" placeholder="Password (minimo 8 caratteri)" required minlength="8" autocomplete="new-password"><button type="submit">CREA ACCOUNT</button></form>
+<h3>REGISTER</h3>
+<form id="signupForm"><input id="signupName" type="text" placeholder="Full name" required autocomplete="name"><input id="signupEmail" type="email" placeholder="Email" required autocomplete="email"><input id="signupPassword" type="password" placeholder="Password (minimum 8 characters)" required minlength="8" autocomplete="new-password"><button type="submit">CREATE ACCOUNT</button></form>
 </div>
 
 </div>
 </section>
 
-<section id="admin" hidden><h2>AREA AMMINISTRATORE</h2><div class="card"><p>Accesso amministratore verificato.</p><button onclick="go('community')">COMMUNITY</button><button onclick="go('ranking')">CLASSIFICHE</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/twoxtspddewcqyshvosg/auth/users" target="_blank" rel="noopener noreferrer">GESTIONE UTENTI — SUPABASE</a></p></div></section>
+<section id="admin" hidden><h2>ADMIN AREA</h2><div class="card"><p>Administrator access verified.</p><button onclick="go('community')">COMMUNITY</button><button onclick="go('ranking')">ENTRIES</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/twoxtspddewcqyshvosg/auth/users" target="_blank" rel="noopener noreferrer">USER MANAGEMENT — SUPABASE</a></p></div></section>
 <section>
-<h2>PORTA UN AMICO</h2>
+<h2>REFER A FRIEND</h2>
 <div class="card">
-<p>Invita un amico con il tuo link personale. Riceverai 10 crediti bonus non prelevabili dopo la conferma del suo primo abbonamento.</p>
-<button type="button" id="personalInvite">INVITA UN AMICO</button><p id="inviteStatus" role="status"></p>
+<p>Invite a friend with your personal link. Receive 10 non-withdrawable bonus credits after their first subscription is confirmed.</p>
+<button type="button" id="personalInvite">INVITE A FRIEND</button><p id="inviteStatus" role="status"></p>
 </div>
 </section>
 
 <footer>
 <h3>SEVEN ELEVEN</h3>
 <p>Powered by Sport&show business srl</p>
-<p><a href="#demoRules" style="color:#d4af37">Free participation rules</a> | <a href="#privacyNotice" style="color:#d4af37">Informazioni sui dati</a></p><details id="demoRules"><summary>Free participation rules</summary><p>Le simulazioni sono gratuite. I punti virtuali non hanno valore economico e non sono convertibili. Nessun pagamento o premio reale è previsto per le simulazioni; gli abbonamenti ai servizi sono separati. Le classifiche riguardano esclusivamente GOLDEN 11.</p></details><details id="privacyNotice"><summary>Informazioni sui dati</summary><p>La registrazione utilizza nome, email e credenziali per autenticare l’utente. Lo storico delle simulazioni e i messaggi pubblicati sono conservati tramite Supabase. Non inserire dati personali nei messaggi della community. L’informativa completa e i termini definitivi devono essere pubblicati prima dell’attivazione commerciale.</p></details>
+<p><a href="#demoRules" style="color:#d4af37">Free participation rules</a> | <a href="#privacyNotice" style="color:#d4af37">Data information</a></p><details id="demoRules"><summary>Free participation rules</summary><p>Le simulazioni sono gratuite. I punti virtuali non hanno valore economico e non sono convertibili. Nessun pagamento o premio reale è previsto per le simulazioni; gli abbonamenti ai servizi sono separati. Le classifiche riguardano esclusivamente GOLDEN 11.</p></details><details id="privacyNotice"><summary>Data information</summary><p>La registrazione utilizza nome, email e credenziali per autenticare l’utente. Lo storico delle simulazioni e i messaggi pubblicati sono conservati tramite Supabase. Non inserire dati personali nei messaggi della community. L’informativa completa e i termini definitivi devono essere pubblicati prima dell’attivazione commerciale.</p></details>
 <p>© 2026 SEVEN ELEVEN</p>
-<p class="notice">Versione dimostrativa gratuita. Servizi commerciali non ancora attivi.</p>
+<p class="notice">Commercial services are not yet active.</p>
 </footer>
 
 <script>
@@ -448,7 +448,7 @@ let historyRequest=0;
 async function loadRemoteHistory(session){
  const request=++historyRequest, target=el("remoteHistory"), status=el("remoteHistoryStatus");
  target.replaceChildren();
- if(!session){status.textContent="Accedi per visualizzare le schedine.";return;}
+ if(!session){status.textContent="Sign in to view your entries.";return;}
  status.textContent="Caricamento...";
  try{
  const {data,error}=await supabaseClient.from("golden_demo_entries").select("code,picks,jolly,cost,created_at").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(100);
@@ -505,7 +505,7 @@ async function loadGoldenScores(){
   if(!supabaseClient) throw new Error("Servizio non disponibile");
   const {data:{user},error:authError}=await supabaseClient.auth.getUser();
   if(request!==goldenScoresRequest)return;
-  if(authError||!user){status.textContent="Accedi per visualizzare i punteggi.";return;}
+  if(authError||!user){status.textContent="Sign in to view your scores.";return;}
   const {data,error}=await supabaseClient.from("golden_demo_scores").select("code,completed_matches,correct_picks,ordinary_points,jolly_points").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100);
   if(request!==goldenScoresRequest)return;
   if(error)throw error;
@@ -543,7 +543,7 @@ setInterval(refreshDonationCounter,60000);
 document.getElementById("assessmentInterest").addEventListener("submit",event=>{
  event.preventDefault();
  const age=document.getElementById("assessmentAge").value,role=document.getElementById("assessmentRole").value;
- const body="Buongiorno, desidero informazioni sul servizio di valutazione calcistica.\nEtà: "+age+"\nRuolo: "+role+"\nVorrei conoscere le modalità di invio riservato del video (max 15 minuti).";
+ const body="Buongiorno, desidero informazioni sul servizio di valutazione calcistica.\nEtà: "+age+"\nPosition: "+role+"\nVorrei conoscere le modalità di invio riservato del video (max 15 minuti).";
  location.href="mailto:info7eveneleven@gmail.com?subject="+encodeURIComponent("Richiesta informazioni valutazione calcistica")+"&body="+encodeURIComponent(body);
  document.getElementById("assessmentStatus").textContent="Completa l’invio nel tuo programma di posta.";
 });
