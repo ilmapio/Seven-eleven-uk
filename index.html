@@ -76,7 +76,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p>10 Premier League predictions — optional Jolly</p>
 
 
-<button disabled>Official entries not yet available</button>
+<button type="button" onclick="go('ukGoldenResults')">VIEW MATCHWEEK AND RESULTS</button>
+<p class="notice">Official entries are closed for this completed round.</p>
 </div>
 
 <div class="card">
@@ -117,7 +118,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 
 
-<section id="subscriptions">
+<section id="ukGoldenResults"><div class="card"><h2>GOLDEN 11 — PREMIER LEAGUE</h2><p>Matchweek 14 · 5–6 December 2026 · Completed</p><p>Choose 1 for a home win, X for a draw or 2 for an away win. The optional Joker is the match with the most total goals; all tied matches qualify.</p><div id="ukResults"></div><p id="ukRoundStatus" role="status">Checking round connection…</p><p>Weekly and seasonal rankings are not yet published.</p></div></section><section id="subscriptions">
 <h2>SUBSCRIPTIONS</h2><p class="notice">Free registration available. Subscription payments are processed through bunq and activated manually after verification. No automatic renewal.</p>
 <div class="grid">
 
@@ -444,4 +445,6 @@ document.getElementById("assessmentUpload").addEventListener("submit",async even
  }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
 });
 </script>
-</body></html>
+<script>
+(async()=>{const fixtures=[["Chelsea","Liverpool",3,0],["Leeds United","Ipswich Town",2,1],["Aston Villa","Crystal Palace",3,3],["Bournemouth","Hull City",0,2],["Manchester United","Coventry City",3,1],["Nottingham Forest","Brighton",0,0],["Brentford","Manchester City",1,1],["Newcastle United","Sunderland",0,1],["Everton","Fulham",2,2],["Tottenham Hotspur","Arsenal",1,1]];const max=Math.max(...fixtures.map(f=>f[2]+f[3]));for(const [h,a,x,y] of fixtures){const p=document.createElement("p");p.textContent=h+" "+x+"–"+y+" "+a+" · "+(x>y?"1":x<y?"2":"X")+(x+y===max?" · Joker":"");document.getElementById("ukResults").append(p);}const status=document.getElementById("ukRoundStatus");try{const {data,error}=await supabaseClient.from("uk_golden_rounds").select("season,matchday,closes_at,match_ids").eq("season",2026).eq("matchday",14).maybeSingle();if(error)throw error;status.textContent=data?"Database round connected. Entries closed.":"Historical results available; database round not configured.";}catch{status.textContent="Database round connection unavailable.";}})();
+</script></body></html>
