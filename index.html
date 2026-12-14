@@ -97,15 +97,15 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p>6 predictions + compulsory Joker</p>
 
 
-<button disabled>Coming soon</button>
+<button type="button" onclick="go('ukMagicPractice')">PLAY FREE PRACTICE</button>
 </div>
 
 <div class="card">
 <h3>🥉 SUPER 3</h3>
-<p>Three exact scores — coming soon</p>
+<p>Three exact scores + compulsory Joker</p>
 
 
-<button disabled>Coming soon</button>
+<button type="button" onclick="go('ukSuperPractice')">PLAY FREE PRACTICE</button>
 </div>
 
 <div class="card">
@@ -130,7 +130,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 
 
-<section id="ukGoldenResults"><div class="card"><h2>GOLDEN 11 — PREMIER LEAGUE</h2><p>Matchweek 14 · 5–6 December 2026 · Completed</p><p>Choose 1 for a home win, X for a draw or 2 for an away win. The optional Joker is the match with the most total goals; all tied matches qualify.</p><div id="ukResults"></div><p id="ukRoundStatus" role="status">Checking round connection…</p><p>Weekly and seasonal rankings are not yet published.</p></div></section><section id="subscriptions">
+<section id="ukMagicPractice"><div class="card"><h2>MAGIC SEVEN — FREE PRACTICE</h2><p>Choose exactly 6 matches and one compulsory Joker (the match with the most total goals). Historical practice only; no credits or prizes.</p><form id="ukMagicForm"><div class="practice-matches"></div><label>Joker match<select class="practice-joker" required></select></label><button type="submit">CHECK RESULTS</button></form><p class="practice-result" role="status"></p></div></section><section id="ukSuperPractice"><div class="card"><h2>SUPER 3 — FREE PRACTICE</h2><p>Choose exactly 3 matches and one compulsory Joker (the match with the most total goals). Historical practice only; no credits or prizes.</p><form id="ukSuperForm"><div class="practice-matches"></div><label>Joker match<select class="practice-joker" required></select></label><button type="submit">CHECK RESULTS</button></form><p class="practice-result" role="status"></p></div></section><section id="ukGoldenResults"><div class="card"><h2>GOLDEN 11 — PREMIER LEAGUE</h2><p>Matchweek 14 · 5–6 December 2026 · Completed</p><p>Choose 1 for a home win, X for a draw or 2 for an away win. The optional Joker is the match with the most total goals; all tied matches qualify.</p><div id="ukResults"></div><p id="ukRoundStatus" role="status">Checking round connection…</p><p>Weekly and seasonal rankings are not yet published.</p></div></section><section id="subscriptions">
 <h2>SUBSCRIPTIONS</h2><p class="notice">Free registration available. Subscription payments are processed through bunq and activated manually after verification. No automatic renewal. All payments are accepted in euros (EUR) only.</p><p id="fxStatus" role="status">Loading exchange rate…</p>
 <div class="grid">
 
@@ -470,4 +470,11 @@ buttons.forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;const n=
 refresh();
 }catch(e){status.textContent='Exchange rate unavailable. Payments are temporarily disabled. Please try again later.';buttons.forEach(b=>{b.disabled=true;b.textContent='Exchange rate unavailable';});}
 })();
+</script><script>
+(()=>{const fixtures=[["Chelsea","Liverpool",3,0],["Leeds United","Ipswich Town",2,1],["Aston Villa","Crystal Palace",3,3],["Bournemouth","Hull City",0,2],["Manchester United","Coventry City",3,1],["Nottingham Forest","Brighton",0,0],["Brentford","Manchester City",1,1],["Newcastle United","Sunderland",0,1],["Everton","Fulham",2,2],["Tottenham Hotspur","Arsenal",1,1]];
+for(const kind of ['Magic','Super']){const exact=kind==='Super', count=exact?3:6, form=document.getElementById('uk'+kind+'Form'), list=form.querySelector('.practice-matches'), joker=form.querySelector('.practice-joker'), result=form.parentElement.querySelector('.practice-result');
+const option=(select,value,label)=>select.add(new Option(label,value));option(joker,'','Choose a match');
+fixtures.forEach(([home,away],i)=>{const label=document.createElement('label');label.textContent=home+' vs '+away;const select=document.createElement('select');select.dataset.match=i;option(select,'','Not selected');if(exact){for(let h=0;h<=4;h++)for(let a=0;a<=4;a++)option(select,h+'-'+a,h+'–'+a);option(select,'other','Other score');}else for(const v of ['1','X','2'])option(select,v,v);label.append(select);list.append(label);option(joker,String(i),home+' vs '+away);});
+form.addEventListener('submit',e=>{e.preventDefault();const selected=[...list.querySelectorAll('select')].filter(s=>s.value);if(selected.length!==count){result.textContent='Select exactly '+count+' matches.';return;}if(joker.value===''){result.textContent='Choose your Joker.';return;}let correct=0;for(const select of selected){const [,,h,a]=fixtures[Number(select.dataset.match)];const actual=exact?(h>4||a>4?'other':h+'-'+a):h>a?'1':h===a?'X':'2';if(select.value===actual)correct++;}const j=fixtures[Number(joker.value)], good=j[2]+j[3]===Math.max(...fixtures.map(f=>f[2]+f[3]));result.textContent='Correct predictions: '+correct+'/'+count+'. Joker: '+(good?'correct':'incorrect')+'. Total: '+(correct+Number(good))+'/'+(count+1)+'. Practice only.';});}}
+)();
 </script></body></html>
