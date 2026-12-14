@@ -249,7 +249,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <footer>
 <h3>SEVEN ELEVEN</h3>
 <p>Powered by Sport&show business srl</p>
-<p><a href="#privacyNotice" style="color:#d4af37">Data information</a></p><details id="privacyNotice"><summary>Data information</summary><p>La registrazione utilizza nome, email e credenziali per autenticare l’utente. Community posts are stored using Supabase. Non inserire dati personali nei messaggi della community. L’informativa completa e i termini definitivi devono essere pubblicati prima dell’attivazione commerciale.</p></details>
+<p><a href="#privacyNotice" style="color:#d4af37">Data information</a></p><details id="privacyNotice"><summary>Data information</summary><p>Registration uses your name, email and credentials to authenticate your account. Community posts are stored using Supabase. Do not include personal data in community posts. The full privacy notice and final terms must be published before commercial services launch.</p></details>
 <p>© 2026 SEVEN ELEVEN</p>
 <p class="notice">Commercial services are not yet active.</p>
 </footer>
@@ -260,14 +260,14 @@ function go(id){
   if(target?.hasAttribute("data-protected") && target.hidden){document.getElementById("account").scrollIntoView({behavior:"smooth"});return;}
   target?.scrollIntoView({behavior:"smooth"});
 }
-document.getElementById("shareSite").addEventListener("click",async()=>{const url=location.origin+location.pathname;try{if(navigator.share){await navigator.share({title:"SEVEN ELEVEN",text:"Discover our sports community.",url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);document.getElementById("shareStatus").textContent="Link copiato.";document.getElementById("inviteStatus").textContent="Link copiato.";}else{document.getElementById("shareStatus").textContent=url;}}catch(e){if(e.name!=="AbortError")document.getElementById("shareStatus").textContent=url;}});
+document.getElementById("shareSite").addEventListener("click",async()=>{const url=location.origin+location.pathname;try{if(navigator.share){await navigator.share({title:"SEVEN ELEVEN",text:"Discover our sports community.",url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);document.getElementById("shareStatus").textContent="Link copied.";document.getElementById("inviteStatus").textContent="Link copied.";}else{document.getElementById("shareStatus").textContent=url;}}catch(e){if(e.name!=="AbortError")document.getElementById("shareStatus").textContent=url;}});
 function pending(){
-alert("Funzione non ancora attiva.");
+alert("Feature not yet available.");
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-if (!window.supabase) { document.getElementById("authMessage").textContent = "Servizio di autenticazione non caricato. Ricarica la pagina."; }
+if (!window.supabase) { document.getElementById("authMessage").textContent = "Authentication service failed to load. Please reload the page."; }
 const supabaseClient = window.supabase?.createClient(
 "https://twoxtspddewcqyshvosg.supabase.co",
 "sb_publishable_6bsBXmBtws12lpQuzJXgow_Z202eZr4"
@@ -276,9 +276,9 @@ async function verificaConnessione() {
   try {
     const { error } = await supabaseClient.auth.getSession();
     if (error) throw error;
-    console.log("Supabase inizializzato");
+    console.log("Supabase initialised");
   } catch (error) {
-    console.error("Errore Supabase:", error.message);
+    console.error("Supabase error:", error.message);
   }
 }
 if (supabaseClient) verificaConnessione();
@@ -290,7 +290,7 @@ function renderSession(session) {
   setTimeout(()=>verifyAdmin(session),0);
   el("sessionPanel").hidden = !session;
   el("authForms").hidden = !!session;
-  el("sessionEmail").textContent = session ? "Accesso effettuato: " + session.user.email : "";
+  el("sessionEmail").textContent = session ? "Signed in: " + session.user.email : "";
   el("profileName").value = session?.user?.user_metadata?.full_name || "";
   el("loginForm").hidden = !!session;
   el("signupForm").hidden = !!session;
@@ -308,19 +308,19 @@ async function loadWallet(session) {
   if(!supabaseClient)return;
   const {data,error} = await supabaseClient.from("wallets").select(fields.join(",")).eq("user_id",session.user.id).single();
   if (request !== walletRequest) return;
-  if (error) { msg("Portafoglio non disponibile: " + error.message); return; }
+  if (error) { msg("Wallet unavailable: " + error.message); return; }
   fields.forEach(id => el(id).textContent = String(data[id]));
 }
 el("personalInvite").addEventListener("click", async () => {
  const status=el("inviteStatus");
  try {
  const {data,error}=await supabaseClient.auth.getUser();
- if(error||!data.user){status.textContent="Accedi per ottenere il tuo link personale.";return;}
+ if(error||!data.user){status.textContent="Sign in to get your personal link.";return;}
  const url=new URL(location.origin+location.pathname);url.searchParams.set("ref",data.user.id);url.hash="account";
- if(navigator.share){await navigator.share({title:"SEVEN ELEVEN",url:url.href});status.textContent="Link personale condiviso.";}
- else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);status.textContent="Link copiato: "+url.href;}
+ if(navigator.share){await navigator.share({title:"SEVEN ELEVEN",url:url.href});status.textContent="Personal link shared.";}
+ else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);status.textContent="Link copied: "+url.href;}
  else{status.textContent=url.href;}
- }catch(e){if(e.name!=="AbortError")status.textContent="Impossibile condividere il link.";}
+ }catch(e){if(e.name!=="AbortError")status.textContent="Unable to share the link.";}
 });
 renderSession(null);
 supabaseClient?.auth.onAuthStateChange((_event, session) => {
@@ -340,53 +340,53 @@ async function submitAuth(event, action) {
   event.preventDefault();
   const button = event.currentTarget.querySelector("button");
   button.disabled = true;
-  msg("Attendere...");
-  try { if (!supabaseClient) throw new Error("Servizio di autenticazione non disponibile. Ricarica la pagina."); await action(); } catch (error) { msg("Errore: " + error.message); }
+  msg("Please wait...");
+  try { if (!supabaseClient) throw new Error("Authentication service unavailable. Please reload the page."); await action(); } catch (error) { msg("Error: " + error.message); }
   finally { button.disabled = false; }
 }
 el("loginForm").addEventListener("submit", event => submitAuth(event, async () => {
   const {error} = await supabaseClient.auth.signInWithPassword({email:el("loginEmail").value.trim(),password:el("loginPassword").value});
   if(error) throw error;
-  el("loginForm").reset(); msg("Accesso effettuato.");
+  el("loginForm").reset(); msg("Signed in.");
 }));
 el("signupForm").addEventListener("submit", event => submitAuth(event, async () => {
-  if(!el("signupName").value.trim())throw Error("Inserisci il nome.");
+  if(!el("signupName").value.trim())throw Error("Enter your name.");
   const {data,error} = await supabaseClient.auth.signUp({email:el("signupEmail").value.trim(),password:el("signupPassword").value,options:{data:{full_name:el("signupName").value.trim(),referrer:new URLSearchParams(location.search).get('ref')||''},emailRedirectTo:location.origin+location.pathname}});
   if(error) throw error;
-  el("signupForm").reset(); msg(data.session ? "Registrazione completata." : "Se la registrazione è disponibile per questo indirizzo, riceverai una email di conferma. Controlla anche lo spam.");
+  el("signupForm").reset(); msg(data.session ? "Registration complete." : "If registration is available for this address, you will receive a confirmation email. Please also check your spam folder.");
 }));
 el("profileForm").addEventListener("submit", event => submitAuth(event, async () => {
  const name=el("profileName").value.trim();
- if(!name) throw Error("Inserisci il nome.");
+ if(!name) throw Error("Enter your name.");
  const {error}=await supabaseClient.auth.updateUser({data:{full_name:name}});
  if(error) throw error;
- msg("Profilo aggiornato.");
+ msg("Profile updated.");
 }));
 el("passwordChangeForm").addEventListener("submit", event => submitAuth(event, async () => {
  const {error}=await supabaseClient.auth.updateUser({password:el("newPassword").value});
  if(error) throw error;
- el("passwordChangeForm").reset();msg("Password aggiornata.");
+ el("passwordChangeForm").reset();msg("Password updated.");
 }));
 el("resetPasswordButton").addEventListener("click", async () => {
  const email=el("loginEmail").value.trim(),button=el("resetPasswordButton");
- if(!email || !el("loginEmail").checkValidity()){msg("Inserisci un indirizzo email valido.");return;}
+ if(!email || !el("loginEmail").checkValidity()){msg("Enter a valid email address.");return;}
  button.disabled=true;
- try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;msg("Se l’indirizzo è registrato, riceverai le istruzioni via email.");}catch(e){msg("Invio non riuscito. Riprova più tardi.");}finally{button.disabled=false;}
+ try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;msg("If the address is registered, you will receive instructions by email.");}catch(e){msg("Unable to send. Please try again later.");}finally{button.disabled=false;}
 });
-supabaseClient?.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"&&session){setTimeout(()=>{go("account");el("newPassword").focus();msg("Inserisci una nuova password.");},0);}});
+supabaseClient?.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"&&session){setTimeout(()=>{go("account");el("newPassword").focus();msg("Enter a new password.");},0);}});
 el("logoutButton").addEventListener("click", async () => {
-  try { const {error} = await supabaseClient.auth.signOut(); if(error) throw error; msg("Disconnessione effettuata."); } catch(error) { msg("Errore: "+error.message); }
+  try { const {error} = await supabaseClient.auth.signOut(); if(error) throw error; msg("Signed out."); } catch(error) { msg("Error: "+error.message); }
 });
 </script>
 <script>
 let communityRequest=0;
 async function loadCommunity(session) {
  const feed=el("communityFeed"); feed.replaceChildren(); const request=++communityRequest;
- if(!session){el("communityBody").value="";el("communityStatus").textContent="Accedi per leggere e pubblicare.";return;}
+ if(!session){el("communityBody").value="";el("communityStatus").textContent="Sign in to read and post.";return;}
  const {data,error}=await supabaseClient.from("community_posts").select("body,created_at").order("created_at",{ascending:false}).limit(50);
  if(request!==communityRequest)return;
  if(error){el("communityStatus").textContent=error.message;return;}
- el("communityStatus").textContent=data.length?"":"Nessun messaggio.";
+ el("communityStatus").textContent=data.length?"":"No messages.";
  for(const post of data){const p=document.createElement("p");p.textContent=new Date(post.created_at).toLocaleString("en-GB")+" — "+post.body;feed.append(p);}
 }
 el("communityPublish").addEventListener("click",async()=>{
@@ -395,7 +395,7 @@ el("communityPublish").addEventListener("click",async()=>{
  button.disabled=true;
  try{
  const {data:{session}}=await supabaseClient.auth.getSession();
- if(!session)throw new Error("Accedi prima di pubblicare.");
+ if(!session)throw new Error("Sign in before posting.");
  const {error}=await supabaseClient.from("community_posts").insert({body});
  if(error)throw error;
  el("communityBody").value="";await loadCommunity(session);
@@ -409,8 +409,8 @@ async function refreshDonationCounter(){
  const {data,error}=await supabaseClient.from("donation_counter").select("total_cents,donation_count").single();
  if(error||!data)throw Error("Unavailable");
  total.textContent=new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(Number(data.total_cents)/100);
- status.textContent=Number(data.donation_count)+" donazioni confermate";
- }catch{total.textContent="—";status.textContent="Contatore temporaneamente non disponibile.";}
+ status.textContent=Number(data.donation_count)+" confirmed donations";
+ }catch{total.textContent="—";status.textContent="Donation counter temporarily unavailable.";}
 }
 refreshDonationCounter();
 setInterval(refreshDonationCounter,60000);
@@ -419,9 +419,9 @@ setInterval(refreshDonationCounter,60000);
 document.getElementById("assessmentInterest").addEventListener("submit",event=>{
  event.preventDefault();
  const age=document.getElementById("assessmentAge").value,role=document.getElementById("assessmentRole").value;
- const body="Buongiorno, desidero informazioni sul servizio di valutazione calcistica.\nEtà: "+age+"\nPosition: "+role+"\nVorrei conoscere le modalità di invio riservato del video (max 15 minuti).";
- location.href="mailto:info7eveneleven@gmail.com?subject="+encodeURIComponent("Richiesta informazioni valutazione calcistica")+"&body="+encodeURIComponent(body);
- document.getElementById("assessmentStatus").textContent="Completa l’invio nel tuo programma di posta.";
+ const body="Hello, I would like information about the football assessment service.\nAge: "+age+"\nPosition: "+role+"\nPlease provide instructions for submitting a private video (maximum 15 minutes).";
+ location.href="mailto:info7eveneleven@gmail.com?subject="+encodeURIComponent("Football assessment enquiry")+"&body="+encodeURIComponent(body);
+ document.getElementById("assessmentStatus").textContent="Complete sending in your email application.";
 });
 </script>
 <script>
@@ -431,16 +431,16 @@ document.getElementById("assessmentUpload").addEventListener("submit",async even
  button.disabled=true;
  try{
  const {data,error}=await supabaseClient.auth.getUser();
- if(error||!data.user)throw Error("Accedi prima di caricare il video.");
+ if(error||!data.user)throw Error("Sign in before uploading the video.");
  const extensions={"video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov"};
- if(!file||!extensions[file.type]||file.size>52428800)throw Error("Seleziona un video MP4, WebM o MOV di massimo 50 MB.");
- const duration=await new Promise((resolve,reject)=>{const v=document.createElement("video"),url=URL.createObjectURL(file);const finish=(ok)=>{clearTimeout(timer);URL.revokeObjectURL(url);ok?resolve(v.duration):reject(Error("Impossibile verificare la durata."));};const timer=setTimeout(()=>finish(false),15000);v.preload="metadata";v.onloadedmetadata=()=>finish(true);v.onerror=()=>finish(false);v.src=url;});
- if(!Number.isFinite(duration)||duration>900||duration<=0)throw Error("Durata massima: 15 minuti.");
- status.textContent="Caricamento in corso…";
+ if(!file||!extensions[file.type]||file.size>52428800)throw Error("Select an MP4, WebM or MOV video up to 50 MB.");
+ const duration=await new Promise((resolve,reject)=>{const v=document.createElement("video"),url=URL.createObjectURL(file);const finish=(ok)=>{clearTimeout(timer);URL.revokeObjectURL(url);ok?resolve(v.duration):reject(Error("Unable to verify video duration."));};const timer=setTimeout(()=>finish(false),15000);v.preload="metadata";v.onloadedmetadata=()=>finish(true);v.onerror=()=>finish(false);v.src=url;});
+ if(!Number.isFinite(duration)||duration>900||duration<=0)throw Error("Maximum duration: 15 minutes.");
+ status.textContent="Uploading…";
  const path=data.user.id+"/"+crypto.randomUUID()+"."+extensions[file.type];
  const result=await supabaseClient.storage.from("assessment-videos").upload(path,file,{contentType:file.type,upsert:false});
  if(result.error)throw result.error;
- status.textContent="Video caricato nell’archivio riservato.";event.target.reset();
+ status.textContent="Video uploaded to private storage.";event.target.reset();
  }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
 });
 </script>
