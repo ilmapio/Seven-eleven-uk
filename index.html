@@ -74,7 +74,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <div class="card">
 <h3>🏆 GOLDEN ELEVEN</h3>
 <p>10 pronostici Premier League — Jolly facoltativo</p>
-<p>Demo gratuita: 1 punto senza Jolly / 2 punti con Jolly</p>
+<p>Free predictions: 1 virtual point without Jolly / 2 with Jolly</p>
 <p class="price">2.500</p>
 <p>Jackpot dimostrativo (senza valore economico)</p>
 <button onclick="openGolden()">PARTECIPA</button>
@@ -86,16 +86,16 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p>Accesso gratuito, nessun addebito.</p>
 <p class="price">1.000</p>
 <p>Jackpot dimostrativo (senza valore economico)</p>
-<button onclick="openMagicDemo()">PARTECIPA</button>
+<button disabled>Coming soon</button>
 </div>
 
 <div class="card">
 <h3>🥉 SUPER 3</h3>
-<p>Tre risultati esatti — demo gratuita</p>
+<p>Three exact scores — coming soon</p>
 <p>Accesso gratuito, nessun addebito.</p>
 <p class="price">500</p>
 <p>Jackpot dimostrativo (senza valore economico)</p>
-<button onclick="openSuperDemo()">PARTECIPA</button>
+<button disabled>Coming soon</button>
 </div>
 
 <div class="card">
@@ -115,25 +115,25 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </div>
 </section>
 
-<section id="superDemo" hidden>
+<section id="superDemo" hidden inert>
 <h2>SUPER 3 — ESERCIZIO GRATUITO — 14ª giornata</h2>
 <p>Scegli tre partite e prova a indovinare i risultati esatti. Nessun costo, premio, credito o conversione.</p>
 <form id="superDemoForm"><div id="superDemoMatches"></div><button type="submit" disabled>VERIFICA RISULTATI</button></form><p id="superDemoStatus" role="status"></p>
 </section>
-<section id="magicDemo" hidden>
+<section id="magicDemo" hidden inert>
 <h2>MAGIC SEVEN — TEST GRATUITO — 14ª giornata</h2>
 <p>Simulazione storica senza crediti, premi o classifica ufficiale. Scegli sei partite e il Jolly obbligatorio (partita con più gol). Nessun punto viene addebitato. Premi esclusivamente dimostrativi, senza valore economico.</p>
 <form id="magicDemoForm"><div id="magicDemoMatches"></div><label>Jolly <select id="magicDemoJolly" required></select></label><p><button type="submit" disabled>VERIFICA RISULTATI</button></p></form><p id="magicDemoStatus" role="status"></p>
 </section>
 <section id="goldenEntry" hidden>
-<h2>GOLDEN ELEVEN — DEMO GRATUITA</h2>
+<h2>GOLDEN ELEVEN — FREE PREDICTIONS</h2>
 <p>Calendario ufficiale. Simulazione gratuita con punti virtuali locali, senza valore economico, premi o conversione. <a href="https://www.premierleague.com/fixtures">Fonte: Premier League</a>.</p>
-<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 punto demo)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Costo demo: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill">RICARICA 10 PUNTI DEMO GRATUITI</button><button type="submit" disabled>SALVA SCHEDINA DEMO</button><p id="goldenStatus" role="status"></p></form>
+<form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 virtual point)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Virtual point cost: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill" hidden disabled>Unavailable</button><button type="submit" disabled>SAVE ENTRY</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
 <h2>CLASSIFICHE GOLDEN 11</h2><p>Solo le schedine GOLDEN 11 partecipano alle classifiche settimanale e stagionale. MAGIC SEVEN e SUPER 3 sono esclusi.</p>
 <div class="card">
-<h3>Punteggi personali GOLDEN ELEVEN — DEMO</h3><p id="goldenScoresStatus" role="status">Accedi per visualizzare i punteggi.</p><div id="goldenScores"></div><button type="button" id="refreshGoldenScores">AGGIORNA PUNTEGGI</button><h3>Ranking settimanale GOLDEN 11</h3><label for="rankingDay">Giornata</label> <select id="rankingDay"></select><p id="weeklyRanking" role="status">Accedi per visualizzare la classifica.</p><h3>Ranking stagionale GOLDEN 11</h3><p id="seasonRanking" role="status">Accedi per visualizzare la classifica.</p></div><div class="card"><h3>Le mie schedine GOLDEN ELEVEN — DEMO</h3><p>Storico personale registrato su Supabase. I punti utilizzati non sono punteggi di classifica.</p><p id="remoteHistoryStatus" role="status">Accedi per visualizzare le schedine.</p><div id="remoteHistory"></div><details><summary>Archivio locale demo (solo questo dispositivo)</summary><div id="demoHistory"></div></details>
+<h3>Punteggi personali GOLDEN ELEVEN</h3><p id="goldenScoresStatus" role="status">Accedi per visualizzare i punteggi.</p><div id="goldenScores"></div><button type="button" id="refreshGoldenScores">AGGIORNA PUNTEGGI</button><h3>Ranking settimanale GOLDEN 11</h3><label for="rankingDay">Giornata</label> <select id="rankingDay"></select><p id="weeklyRanking" role="status">Accedi per visualizzare la classifica.</p><h3>Ranking stagionale GOLDEN 11</h3><p id="seasonRanking" role="status">Accedi per visualizzare la classifica.</p></div><div class="card"><h3>Le mie schedine GOLDEN ELEVEN</h3><p>Storico personale registrato su Supabase. I punti utilizzati non sono punteggi di classifica.</p><p id="remoteHistoryStatus" role="status">Accedi per visualizzare le schedine.</p><div id="remoteHistory"></div><details><summary>Local history (this device only)</summary><div id="demoHistory"></div></details>
 </div>
 </section>
 
@@ -269,7 +269,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <footer>
 <h3>SEVEN ELEVEN</h3>
 <p>Powered by Sport&show business srl</p>
-<p><a href="#demoRules" style="color:#d4af37">Regolamento della demo</a> | <a href="#privacyNotice" style="color:#d4af37">Informazioni sui dati</a></p><details id="demoRules"><summary>Regolamento della demo</summary><p>Le simulazioni sono gratuite. I punti virtuali non hanno valore economico e non sono convertibili. Nessun pagamento o premio reale è previsto per le simulazioni; gli abbonamenti ai servizi sono separati. Le classifiche riguardano esclusivamente GOLDEN 11.</p></details><details id="privacyNotice"><summary>Informazioni sui dati</summary><p>La registrazione utilizza nome, email e credenziali per autenticare l’utente. Lo storico delle simulazioni e i messaggi pubblicati sono conservati tramite Supabase. Non inserire dati personali nei messaggi della community. L’informativa completa e i termini definitivi devono essere pubblicati prima dell’attivazione commerciale.</p></details>
+<p><a href="#demoRules" style="color:#d4af37">Free participation rules</a> | <a href="#privacyNotice" style="color:#d4af37">Informazioni sui dati</a></p><details id="demoRules"><summary>Free participation rules</summary><p>Le simulazioni sono gratuite. I punti virtuali non hanno valore economico e non sono convertibili. Nessun pagamento o premio reale è previsto per le simulazioni; gli abbonamenti ai servizi sono separati. Le classifiche riguardano esclusivamente GOLDEN 11.</p></details><details id="privacyNotice"><summary>Informazioni sui dati</summary><p>La registrazione utilizza nome, email e credenziali per autenticare l’utente. Lo storico delle simulazioni e i messaggi pubblicati sono conservati tramite Supabase. Non inserire dati personali nei messaggi della community. L’informativa completa e i termini definitivi devono essere pubblicati prima dell’attivazione commerciale.</p></details>
 <p>© 2026 SEVEN ELEVEN</p>
 <p class="notice">Versione dimostrativa gratuita. Servizi commerciali non ancora attivi.</p>
 </footer>
@@ -493,7 +493,7 @@ async function openGolden(){
  if(!fixtures)throw new Error("Nessuna giornata futura completa disponibile");
  matches.replaceChildren();
  el("goldenJolly").replaceChildren(new Option("Senza Jolly",""));
- el("goldenCost").textContent="Costo demo: 1 punto";
+ el("goldenCost").textContent="Virtual point cost: 1 punto";
  for(const m of fixtures[1].sort((a,b)=>Date.parse(a.utcDate)-Date.parse(b.utcDate))){
  const label=document.createElement("label");label.textContent=m.homeTeam.name+" — "+m.awayTeam.name;
  const select=document.createElement("select");select.dataset.matchId=String(m.id);select.required=true;select.style.cssText="display:block;width:100%;padding:12px;margin:8px 0;background:#222;color:white";
@@ -501,7 +501,7 @@ async function openGolden(){
  label.append(select);matches.append(label);
  el("goldenJolly").append(new Option(m.homeTeam.name+" — "+m.awayTeam.name,String(m.id)));
  }
- status.textContent="Premier League — giornata "+fixtures[0]+" — prossima giornata (DEMO)";button.disabled=false;
+ status.textContent="Premier League — giornata "+fixtures[0]+" — prossima giornata";button.disabled=false;
  }catch(e){status.textContent="Errore caricamento partite: "+e.message;matches.replaceChildren();}
  finally{delete matches.dataset.loading;}
 }
@@ -520,14 +520,14 @@ async function loadRemoteHistory(session){
  if(error)throw error;
  const labels=await goldenMatchLabels();if(request!==historyRequest)return;
  status.textContent=data.length?"Ultime "+data.length+" schedine registrate":"Nessuna schedina registrata.";
- for(const e of data){const p=document.createElement("p");p.textContent="DEMO-"+e.code+" — "+new Date(e.created_at).toLocaleString("en-GB")+" — "+(Array.isArray(e.picks)?e.picks.length:0)+" pronostici — "+e.cost+" punti demo utilizzati"+(e.jolly?" — Jolly: "+(labels.get(String(e.jolly))||e.jolly):"");target.append(p);}
+ for(const e of data){const p=document.createElement("p");p.textContent="ENTRY-"+e.code+" — "+new Date(e.created_at).toLocaleString("en-GB")+" — "+(Array.isArray(e.picks)?e.picks.length:0)+" pronostici — "+e.cost+" virtual points utilizzati"+(e.jolly?" — Jolly: "+(labels.get(String(e.jolly))||e.jolly):"");target.append(p);}
  }catch(e){if(request===historyRequest)status.textContent="Storico non disponibile: "+e.message;}
 }
 function readDemo(){try{const d=JSON.parse(localStorage.getItem(demoKey));if(d&&Number.isInteger(d.balance)&&Array.isArray(d.entries))return d;}catch{}return {balance:10,entries:[]};}
-function renderDemo(){const d=readDemo();el("demoBalance").textContent="Saldo demo: "+d.balance+" punti gratuiti";el("demoRefill").hidden=d.balance>=10;const h=el("demoHistory");h.replaceChildren();for(const e of d.entries){const p=document.createElement("p");p.textContent=e.code+" — 10 pronostici — "+e.cost+" punti demo";h.append(p);}}
+function renderDemo(){const d=readDemo();el("demoBalance").textContent="Virtual balance: "+d.balance+" punti gratuiti";el("demoRefill").hidden=true;const h=el("demoHistory");h.replaceChildren();for(const e of d.entries){const p=document.createElement("p");p.textContent=e.code+" — 10 pronostici — "+e.cost+" virtual points";h.append(p);}}
 renderDemo();
-el("demoRefill").addEventListener("click",()=>{const d=readDemo();if(d.balance>=10)return;d.balance=10;try{localStorage.setItem(demoKey,JSON.stringify(d));renderDemo();el("goldenStatus").textContent="10 punti demo gratuiti disponibili.";}catch{el("goldenStatus").textContent="Impossibile aggiornare il saldo demo.";}});
-el("goldenJolly").addEventListener("change",()=>{el("goldenCost").textContent="Costo demo: "+(el("goldenJolly").value.trim()?2:1)+" punti";});
+el("demoRefill").addEventListener("click",()=>{const d=readDemo();if(d.balance>=10)return;d.balance=10;try{localStorage.setItem(demoKey,JSON.stringify(d));renderDemo();el("goldenStatus").textContent="10 virtual points gratuiti disponibili.";}catch{el("goldenStatus").textContent="Impossibile aggiornare il saldo demo.";}});
+el("goldenJolly").addEventListener("change",()=>{el("goldenCost").textContent="Virtual point cost: "+(el("goldenJolly").value.trim()?2:1)+" punti";});
 goldenForm.addEventListener("submit",async event=>{
  event.preventDefault();
  const picks=[...el("goldenMatches").querySelectorAll("select")],jolly=el("goldenJolly").value.trim(),cost=jolly?2:1,status=el("goldenStatus");
@@ -546,7 +546,7 @@ goldenForm.addEventListener("submit",async event=>{
  if(authError)throw authError;
  if(!user)throw new Error("Accedi per salvare la schedina su Supabase.");
  const id=crypto.randomUUID();
- entry={code:"DEMO-"+id,cost,jolly,picks:picks.map(s=>({id:s.dataset.matchId,value:s.value}))};
+ entry={code:"ENTRY-"+id,cost,jolly,picks:picks.map(s=>({id:s.dataset.matchId,value:s.value}))};
  status.textContent="Invio schedina a Supabase...";
  const {data:saved,error}=await supabaseClient.from("golden_demo_entries").insert({code:id,user_id:user.id,picks:entry.picks,jolly}).select("code,cost").single();
  if(error)throw error;
@@ -554,7 +554,7 @@ goldenForm.addEventListener("submit",async event=>{
  }catch(e){status.textContent="Salvataggio non riuscito: "+[e.code,e.message,e.details,e.hint].filter(Boolean).join(" — ");return;}finally{button.disabled=false;}
  d.balance-=cost;d.entries.unshift(entry);
  try{localStorage.setItem(demoKey,JSON.stringify(d));}catch{status.textContent="Schedina salvata su Supabase; impossibile aggiornare il saldo locale.";return;}
- renderDemo();loadGoldenScores();supabaseClient.auth.getSession().then(({data})=>loadRemoteHistory(data.session));goldenForm.reset();el("goldenCost").textContent="Costo demo: 1 punto";status.textContent="Schedina demo salvata su Supabase: "+entry.code+". Nessun credito reale addebitato.";
+ renderDemo();loadGoldenScores();supabaseClient.auth.getSession().then(({data})=>loadRemoteHistory(data.session));goldenForm.reset();el("goldenCost").textContent="Virtual point cost: 1 punto";status.textContent="Entry saved su Supabase: "+entry.code+". Nessun credito reale addebitato.";
 });
 
 async function goldenMatchLabels(){
@@ -579,7 +579,7 @@ async function loadGoldenScores(){
   if(request!==goldenScoresRequest)return;
   if(entriesError)throw entriesError;
   const byCode=new Map(entries.map(e=>[e.code,e]));
-  for(const item of data){const p=document.createElement("p");const entry=byCode.get(item.code);const hasJolly=!!entry?.jolly;const done=Number(item.completed_matches)===10;const ordinary=Number(item.ordinary_points);const bonus=Number(item.jolly_points);const valid=hasJolly&&/^\d+$/.test(String(entry.jolly));p.textContent="DEMO-"+item.code+" — "+ordinary+"/10 pronostici corretti"+(!entry?" — Jolly non verificabile":hasJolly?(valid?(done&&item.jolly_points!=null?" — Jolly: "+(bonus===1?"indovinato":"non indovinato")+" — totale "+(ordinary+bonus)+"/11":" — Jolly in attesa"):" — Jolly precedente non confrontabile"):" — totale "+ordinary+"/10 (senza Jolly)")+(done?" — 10 partite concluse":" — "+item.completed_matches+"/10 conclusi, in attesa dei risultati");target.append(p);}
+  for(const item of data){const p=document.createElement("p");const entry=byCode.get(item.code);const hasJolly=!!entry?.jolly;const done=Number(item.completed_matches)===10;const ordinary=Number(item.ordinary_points);const bonus=Number(item.jolly_points);const valid=hasJolly&&/^\d+$/.test(String(entry.jolly));p.textContent="ENTRY-"+item.code+" — "+ordinary+"/10 pronostici corretti"+(!entry?" — Jolly non verificabile":hasJolly?(valid?(done&&item.jolly_points!=null?" — Jolly: "+(bonus===1?"indovinato":"non indovinato")+" — totale "+(ordinary+bonus)+"/11":" — Jolly in attesa"):" — Jolly precedente non confrontabile"):" — totale "+ordinary+"/10 (senza Jolly)")+(done?" — 10 partite concluse":" — "+item.completed_matches+"/10 conclusi, in attesa dei risultati");target.append(p);}
  }catch(e){if(request===goldenScoresRequest)status.textContent="Impossibile caricare i punteggi. Riprova.";}
 }
 document.getElementById("refreshGoldenScores").addEventListener("click",loadGoldenScores);
