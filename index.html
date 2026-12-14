@@ -120,9 +120,9 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <form id="goldenForm"><div id="goldenMatches"></div><label for="goldenJolly">Jolly facoltativo — partita con più gol (+1 virtual point)</label><select id="goldenJolly"><option value="">Senza Jolly</option></select><p>In caso di parità, tutte le partite con il massimo numero di gol sono valide.</p><p id="goldenCost" aria-live="polite">Virtual point cost: 1 punto</p><p id="demoBalance"></p><button type="button" id="demoRefill" hidden disabled>Unavailable</button><button type="submit" disabled>SAVE ENTRY</button><p id="goldenStatus" role="status"></p></form>
 </section>
 <section id="ranking">
-<h2>CLASSIFICHE GOLDEN 11</h2><p>Solo le schedine GOLDEN 11 partecipano alle classifiche settimanale e stagionale. MAGIC SEVEN e SUPER 3 sono esclusi.</p>
+<h2>CLASSIFICHE GOLDEN 11</h2><p>Official weekly and season rankings are separate from this free simulation.</p>
 <div class="card">
-<h3>Punteggi personali GOLDEN ELEVEN</h3><p id="goldenScoresStatus" role="status">Accedi per visualizzare i punteggi.</p><div id="goldenScores"></div><button type="button" id="refreshGoldenScores">AGGIORNA PUNTEGGI</button><h3>Ranking settimanale GOLDEN 11</h3><label for="rankingDay">Giornata</label> <select id="rankingDay"></select><p id="weeklyRanking" role="status">Accedi per visualizzare la classifica.</p><h3>Ranking stagionale GOLDEN 11</h3><p id="seasonRanking" role="status">Accedi per visualizzare la classifica.</p></div><div class="card"><h3>Le mie schedine GOLDEN ELEVEN</h3><p>Storico personale registrato su Supabase. I punti utilizzati non sono punteggi di classifica.</p><p id="remoteHistoryStatus" role="status">Accedi per visualizzare le schedine.</p><div id="remoteHistory"></div><details><summary>Local history (this device only)</summary><div id="demoHistory"></div></details>
+<h3>Punteggi personali GOLDEN ELEVEN</h3><p id="goldenScoresStatus" role="status">Accedi per visualizzare i punteggi.</p><div id="goldenScores"></div><button type="button" id="refreshGoldenScores">AGGIORNA PUNTEGGI</button></div><div class="card"><h3>Le mie schedine GOLDEN ELEVEN</h3><p>Storico personale registrato su Supabase. I punti utilizzati non sono punteggi di classifica.</p><p id="remoteHistoryStatus" role="status">Accedi per visualizzare le schedine.</p><div id="remoteHistory"></div><details><summary>Local history (this device only)</summary><div id="demoHistory"></div></details>
 </div>
 </section>
 
@@ -519,24 +519,11 @@ async function loadGoldenScores(){
  }catch(e){if(request===goldenScoresRequest)status.textContent="Impossibile caricare i punteggi. Riprova.";}
 }
 document.getElementById("refreshGoldenScores").addEventListener("click",loadGoldenScores);
-let rankingRequest=0;
-async function loadRankings(){
- ++rankingRequest;
- const day=el("rankingDay");
- day.replaceChildren();
- day.disabled=true;
- day.onchange=null;
- el("weeklyRanking").textContent="Official weekly ranking not yet available.";
- el("seasonRanking").textContent="Official season ranking not yet available.";
-}
-document.getElementById("refreshGoldenScores").addEventListener("click",loadRankings);
-supabaseClient?.auth.onAuthStateChange(()=>{++rankingRequest;el("rankingDay").replaceChildren();el("weeklyRanking").textContent=el("seasonRanking").textContent="Caricamento...";setTimeout(loadRankings,0);});
-loadRankings();
 
 supabaseClient?.auth.onAuthStateChange(()=>{++goldenScoresRequest;document.getElementById("goldenScores").replaceChildren();setTimeout(loadGoldenScores,0);});
 loadGoldenScores();
 let syncRunning=false;
-async function syncGolden(){if(syncRunning||document.hidden||!supabaseClient)return;syncRunning=true;try{const {data:{session}}=await supabaseClient.auth.getSession();if(!session)return;const {error}=await supabaseClient.functions.invoke("premier-league-matches",{body:{}});if(!error){await Promise.all([loadGoldenScores(),loadRankings()]);}}finally{syncRunning=false;}}
+async function syncGolden(){if(syncRunning||document.hidden||!supabaseClient)return;syncRunning=true;try{const {data:{session}}=await supabaseClient.auth.getSession();if(!session)return;const {error}=await supabaseClient.functions.invoke("premier-league-matches",{body:{}});if(!error){await loadGoldenScores();}}finally{syncRunning=false;}}
 setInterval(()=>syncGolden().catch(()=>{}),300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncGolden().catch(()=>{});});setTimeout(()=>syncGolden().catch(()=>{}),1000);
 </script><script>
 async function refreshDonationCounter(){
